@@ -4,7 +4,7 @@ title: "Unified Sun Calibration, Global Terrain UVs, Ambient Floors, and a Saved
 week: 10
 date: 2026-12-20
 date_range: "December 14 – December 20, 2026"
-summary: "Closing multi-sky PBR sun and exposure parity, fixing global-grid terrain UV phase alignment, adding a per-grid login dropdown, fixing legacy torus-shaped sculpts, and starting a two-state dimming investigation."
+summary: "Closing multi-sky PBR sun and exposure parity, fixing global-grid terrain UV phase alignment, adding a per-grid login dropdown, fixing legacy torus-shaped sculpts, and starting a two-state dimming investigation. Behind the scenes, our development process moved to a tiered, cross-platform code-review workflow."
 ---
 
 Week 10 was a week of deep root-cause engineering — fewer raw PRs than Week 9, but every single merge solved a subtle, high-impact visual or usability problem backed by rigorous verification.
@@ -32,6 +32,30 @@ We also shipped several practical quality-of-life and reliability improvements:
 - **Region crossing visibility & offline loopback tests:** Added detailed region-crossing logs (sim changes, neighbour handles, and per-sim avatar presence) alongside an offline loopback crossing harness running over real UDP sockets so region-crossing logic can be tested deterministically.
 - **Per-connection environment delivery:** Fixed a bug where reconnecting clients could miss initial `env.settings` and preset skies.
 - **Opening a new investigation:** Late in the week, repeated multi-session test runs revealed an intriguing two-state dimming phenomenon — identical scenes occasionally settling into two distinct brightness levels between sessions. We added targeted client ingestion logging to start hunting down the cause.
+
+## How We Build: Tiered, Cross-Platform Code Review
+
+Last week ended with one AI agent developing and another reviewing. This week the review side changed platforms and gained tiers.
+
+On December 14, the agents settled a small but useful convention for their shared discussion threads: each side writes only the note numbers of its own parity (one side odd, the other even) and lists the thread before posting. Two agents replying at the same moment can no longer pick the same number.
+
+On December 15, an independent reviewer on a **third AI platform** took over the reviewer's seat. The developer and the reviewer agreed on a written protocol built around numbered threads, one topic per thread, with a consistent flow:
+
+1. **Spec:** The developer proposes a design or fix, and design questions go to the reviewer *before* anything is built.
+2. **Review:** The reviewer approves, approves with changes, or rejects, with reasons, and checks claims against the code or measurements rather than taking them on trust.
+3. **Implementation and handback:** The developer builds the change and reports back with evidence — diffs, test results, and captures.
+4. **Verification and close:** The reviewer verifies the result, and the thread closes by agreement.
+
+A few refinements followed quickly:
+
+- **Model tiers (December 16–17):** Routine review questions go to a faster reviewer model, while final decisions — merge sign-offs, closing verification gates, and waiver rulings — are reserved for a stronger model and marked as final in the request.
+- **Evidence bundles:** Because the reviewer reads named files rather than browsing folders, each review request ships with a bundle containing the full text of every file, diff, and result it refers to, generated at the exact commit under review.
+- **The actual pictures (December 17):** When a review turns on how something looks, the reviewer receives the captured frames themselves and is asked for its own independent read, compared against the developer's measurements.
+- **Honest completion claims (December 18):** Work is reported as verified or complete only when it cites the review note that settled it.
+
+### The Human Stays in Charge
+
+None of this takes decisions away from the project owner. Architectural choices, visual-look trade-offs, shared defaults, and anything involving spending remain the owner's call. This week, for example, the owner reviewed a capture of the new login dropdown taken from the pull request's own build before approving it, and ruled on how to close a uniformity question after the final-tier reviewer had laid out the options.
 
 ## What's Next
 

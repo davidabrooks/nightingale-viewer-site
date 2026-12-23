@@ -31,6 +31,10 @@ Armed with objective measurements, we spent the second half of the week systemat
 - **Probe capture tuning:** Diagnostic cubemap read-backs led us to tighten the probe capture near plane to 5 cm by default and ensure sky-light probes recapture at least every two seconds, matching Firestorm's cadence.
 - **Full-resolution terrain & UI polish:** Terrain now repaints cleanly as its four detail textures upgrade instead of sticking on low-res previews, the bridge logs each region's terrain type ahead of PBR terrain support, and the borderless full-screen top bar gained a handy Minimize button.
 
+## A Process Note: Evidence Before Opinion
+
+Building the test bench was also a quiet step forward for how we work. Once every visual change could be checked against controlled, repeatable scenes and measured against Firestorm reference captures, "does this look right?" stopped being a matter of impression and became a question of evidence. That habit — back every claim with a capture, a measurement, or the code itself — is what later made it practical for more than one AI agent to work on the viewer and check each other's results.
+
 ## What's Next
 
 Week 9 is our biggest week of the project so far — over 110 merged PRs bringing full PBR terrain, reflection-probe shine parity, a completely redesigned tabbed Settings window, click-to-sit, and scripted camera support.

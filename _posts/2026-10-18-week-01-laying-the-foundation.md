@@ -31,6 +31,17 @@ On Sunday (October 18), we kicked off Milestone 1a: our first Unreal Engine 5.8 
 
 > Keeping Second Life's UDP and LLSD networking isolated in a C# bridge lets the Unreal C++ client stay focused on modern rendering, scene management, and UI — and lets us test both halves independently without requiring a live grid connection for every change.
 
+## How We're Building It: An Agent-Assisted Workflow
+
+Nightingale Viewer is built with AI coding agents doing the engineering under the project owner's direction, and from the first weekend we set that work up with ordinary, disciplined software practice:
+
+- **One pull request per change:** Every change lands through a pull request on a branch, so each step is reviewable and easy to trace.
+- **Automated checks from day one:** Our very first bridge milestone shipped with a formal protocol schema, offline fixtures, and CI checks, and a fake session mode lets the bridge and client be tested without a live grid connection.
+- **A living decisions log:** Scope and design decisions are written into the project's design document as they are made, so the reasoning behind the code stays on record.
+- **Live Second Life testing stays with the project owner:** Agents work from code, offline checks, and documentation; hands-on testing on the live grid is the owner's.
+
+Alongside the viewer itself, this blog will follow how that agent-assisted process grows — including how multiple AI agents from different platforms came to collaborate on the project, and how code review between them became more structured over time.
+
 ## What's Next
 
 Now that the bridge can log into Second Life and the Unreal client can talk to it, next week is all about bringing the world on screen: streaming region terrain and prims over the wire, decoding real textures and meshes, and surviving first contact with the live grid.

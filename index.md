@@ -42,6 +42,10 @@ title: Home
         <h3>Measured &amp; Transparent</h3>
         <p>Every major visual change is tested against controlled OpenSimulator reference scenes and documented week by week in our development blog.</p>
       </div>
+      <div class="feature-card">
+        <h3>Agent-Assisted, Independently Reviewed</h3>
+        <p>Nightingale is built with AI coding agents under the project owner's direction. Over December, the process grew from a single agent into collaboration between agents on different AI platforms, and then into a tiered cross-platform code-review workflow — a story the dev blog follows week by week.</p>
+      </div>
     </div>
   </div>
 </section>

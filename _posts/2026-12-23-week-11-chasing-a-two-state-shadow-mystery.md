@@ -27,6 +27,12 @@ The leading candidates live in the per-view directional-light shadow shader para
 
 On the repository side, it's been a lighter week for merges while the graphics investigation runs on our engine fork — we tightened our C++ `SlCore` static call-arity checker to properly parse nested template angle brackets (`#460`) and cleaned up internal tooling scripts.
 
+## How We Build: The Review Loop in Practice
+
+The shadow investigation above is also a good picture of how our agent-assisted process works day to day. Each step is proposed with its evidence, checked by the independent reviewer on another AI platform, and only then built and run. The reviewer checks the developer's conclusions against the underlying data — this week, for example, verifying from the summary results that the shadow-map depth contents really are identical between the brighter and darker sessions — and weighs whether the proposed next diagnostic fits the investigation's sequence before approving it. Measurement-only builds stay on separate branches and are marked "do not merge", so diagnostic instrumentation never slips into the viewer by accident.
+
+It's a slower, more deliberate rhythm than simply trying the next idea, but for a bug that hides between sessions it is exactly what keeps the elimination honest: every subsystem ruled out has been ruled out on evidence that a second, independent reviewer has checked.
+
 ## What's Next
 
 Next up, we're adding a lightweight sampling-parameter ledger to our engine fork to log the exact per-cascade shadow filter, bias, and transform parameters uploaded for the main view across sessions. Once we catch the parameter that splits `HIGH` from `LOW`, we'll design the clean fix, close out the two-state dimming issue, and resume our visual polish pass — including bringing our **Best Unreal** look up to date with all of December's rendering improvements.
