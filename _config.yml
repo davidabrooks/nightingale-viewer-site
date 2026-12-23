@@ -1,0 +1,9 @@
+title: Nightingale Viewer
+description: An Unreal Engine 5 Second Life viewer built for visual fidelity and modern rendering.
+url: "https://davidabrooks.github.io"
+baseurl: "/nightingale-viewer-site"
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false

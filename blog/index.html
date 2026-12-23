@@ -1,0 +1,29 @@
+---
+layout: default
+title: Dev Blog
+description: Weekly engineering and visual progress updates from Nightingale Viewer.
+---
+
+<section class="page-banner">
+  <div class="container">
+    <h1>Development Blog</h1>
+    <p>Weekly updates chronicling how Nightingale Viewer is being built — from our first C# bridge and Unreal Engine 5 spike to sky shaders, PBR terrain, water reflections, and lighting calibration.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="post-list">
+      {% for post in site.posts %}
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        <div class="post-meta">
+          {% if post.week %}<span class="week-badge">Week {{ post.week }}</span>{% endif %}
+          <span>{{ post.date_range }}</span>
+        </div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
