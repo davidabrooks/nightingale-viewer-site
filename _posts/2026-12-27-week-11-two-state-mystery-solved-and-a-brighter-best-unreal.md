@@ -5,6 +5,8 @@ week: 11
 date: 2026-12-27
 date_range: "December 21 – December 27, 2026"
 summary: "We closed the two-state dimming bug at its real root cause, made dense regions far smoother to move through, started a big Best Unreal lighting upgrade (sun corona, physical water, Lumen GI on classic skies, shadow-casting prim lights), and moved to independent review on every single pull request."
+redirect_from:
+  - /blog/2026/12/23/week-11-chasing-a-two-state-shadow-mystery/
 ---
 
 Mid-week we reported on a bug where the same scene loaded into one of two brightness states from session to session. By Sunday it was closed, and the **Best Unreal** look had started its biggest upgrade yet.
